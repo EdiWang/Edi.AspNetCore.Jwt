@@ -8,7 +8,7 @@
         <PackageTags>JWT</PackageTags>
         <PackageProjectUrl>https://edi.wang</PackageProjectUrl>
         <RepositoryUrl>https://github.com/EdiWang/Edi.AspNetCore.Jwt</RepositoryUrl>
-        <Version>1.4.5</Version>
+        <Version>1.5.0</Version>
         <Description>SQL Server storage provider for Edi.AspNetCore.Jwt</Description>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageIcon>edi-logo-blue.png</PackageIcon>
@@ -21,11 +21,12 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.*" />
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.*" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(Configuration)' == 'Release'">
-        <PackageReference Include="Edi.AspNetCore.Jwt" Version="1.4.*" />
+        <PackageReference Include="Edi.AspNetCore.Jwt" Version="1.*" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(Configuration)' != 'Release'">

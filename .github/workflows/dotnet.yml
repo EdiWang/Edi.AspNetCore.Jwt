@@ -19,13 +19,17 @@ jobs:
       with:
         dotnet-version: 10.0.x
     - name: Build with dotnet
-      run: dotnet build --configuration Release
+      run: |
+        dotnet build Edi.AspNetCore.Jwt/Edi.AspNetCore.Jwt.csproj --configuration Release
+        dotnet build --configuration Release -p:RestoreAdditionalProjectSources="$PWD/Edi.AspNetCore.Jwt/bin/Release"
       working-directory: ./src
     - name: Run unit tests
-      run: dotnet test --configuration Release
+      run: dotnet test --configuration Release --no-build
       working-directory: ./src
     - name: Generate nuget package
-      run: dotnet pack --configuration Release -o nupkg
+      run: |
+        dotnet pack Edi.AspNetCore.Jwt/Edi.AspNetCore.Jwt.csproj --configuration Release --no-build -o nupkg
+        dotnet pack Edi.AspNetCore.Jwt.SqlServer/Edi.AspNetCore.Jwt.SqlServer.csproj --configuration Release --no-build -o nupkg
       working-directory: ./src
     - name: Sign in to NuGet with OIDC
       uses: NuGet/login@v1
